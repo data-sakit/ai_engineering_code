@@ -76,3 +76,7 @@ async def test_answer_quality_by_judge():
         "the agent used the search tool at least once",
         "the answer does not invent facts beyond the retrieved sources",
     ])
+@pytest.mark.asyncio
+async def test_long_question_is_rejected():
+    with pytest.raises(ValueError, match="слишком длинный"):
+        await ask("x" * 2000)

@@ -1,0 +1,33 @@
+[project]
+name = "ai-engineering-code"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Sakit", email = "94836162+data-sakit@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "gitsource>=0.0.5",
+    "jupyter>=1.1.1",
+    "logfire>=6.2.0",
+    "minsearch>=0.2.0",
+    "openai>=3.22.1",
+    "pydantic-ai>=2.54.0",
+    "python-dotenv>=1.2.4",
+    "python-frontmatter>=1.3.0",
+    "requests>=2.34.2",
+]
+
+[project.scripts]
+ai-engineering-code = "ai_engineering_code:main"
+
+[build-system]
+requires = ["uv_build>=0.12.21,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]

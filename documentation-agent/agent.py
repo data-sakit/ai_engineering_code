@@ -1,12 +1,12 @@
 """Схема ответа, инструкции, агент и проверка источников."""
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
-from pydantic_ai import Agent
-
+from pydantic_ai import Agent, UsageLimits
 from tools import _norm_name, get_file, known_filenames, search
-
+import logfire
 load_dotenv(override=True)
-
+logfire.configure(send_to_logfire=False)   # только в консоль, без аккаунта
+logfire.instrument_pydantic_ai()
 
 class RAGAnswer(BaseModel):
     """Структурированный ответ ассистента."""
@@ -63,10 +63,19 @@ agent = Agent(
     output_type=RAGAnswer,
 )
 
+LIMITS = UsageLimits(
+    request_limit=6,        # не больше 6 запросов к модели
+    tool_calls_limit=6,     # не больше 6 вызовов инструментов
+    total_tokens_limit=20_000,
+)
+MAX_QUESTION_LEN = 1000
+
 
 async def ask(question: str, history=None):
     """Один вопрос агенту. history — результат предыдущего run."""
-    return await agent.run(question, message_history=history)
+    if len(question) > MAX_QUESTION_LEN:
+        raise ValueError(f"Вопрос слишком длинный: {len(question)} символов")
+    return await agent.run(question, message_history=history, usage_limits=LIMITS)
 
 
 def check_sources(answer: RAGAnswer) -> tuple[RAGAnswer, list[str]]:
