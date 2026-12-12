@@ -1,0 +1,91 @@
+[
+  {
+    "question": "How do I create a dashboard in Evidently?",
+    "expect_found": true,
+    "expected_source": "platform/dashboard_overview.mdx"
+  },
+  {
+    "question": "How do I add a panel to a dashboard?",
+    "expect_found": true,
+    "expected_sources": [
+      "platform/dashboard_add_panels.mdx",
+      "platform/dashboard_add_panels_ui.mdx"
+    ]
+  },
+  {
+    "question": "How do I add a panel via the UI?",
+    "expect_found": true,
+    "expected_source": "platform/dashboard_add_panels_ui.mdx"
+  },
+  {
+    "question": "What is LLM as a judge?",
+    "expect_found": true,
+    "expected_source": "examples/LLM_judge.mdx"
+  },
+  {
+    "question": "How do I connect to Evidently Cloud?",
+    "expect_found": true
+  },
+  {
+    "question": "How do I create a project in Evidently?",
+    "expect_found": true
+  },
+  {
+    "question": "How do I save a report to a project?",
+    "expect_found": true
+  },
+  {
+    "question": "What panel types are available?",
+    "expect_found": true
+  },
+  {
+    "question": "How do I add a tab to a dashboard?",
+    "expect_found": true
+  },
+  {
+    "question": "How do I monitor model performance?",
+    "expect_found": true
+  },
+  {
+    "question": "How do I configure data drift detection?",
+    "expect_found": true
+  },
+  {
+    "question": "What is a test suite in Evidently?",
+    "expect_found": true
+  },
+  {
+    "question": "how do I cook borscht?",
+    "expect_found": false
+  },
+  {
+    "question": "What is the capital of France?",
+    "expect_found": false
+  },
+  {
+    "question": "How do I install Windows 11?",
+    "expect_found": false
+  },
+  {
+    "question": "How do I create a dashbord in Evidently?",
+    "expect_found": true,
+    "expected_source": "platform/dashboard_overview.mdx"
+  },
+  {
+    "question": "How do I create a dashboard in Grafana?",
+    "expect_found": false
+  },
+  {
+    "question": "How do I integrate Evidently with MLflow?",
+    "expect_found": false
+  },
+  {
+    "question": "Как создать дашборд в Evidently?",
+    "expect_found": true,
+    "expected_source": "platform/dashboard_overview.mdx"
+  },
+  {
+    "question": "How do I delete a project?",
+    "expect_found": true
+  }
+]
