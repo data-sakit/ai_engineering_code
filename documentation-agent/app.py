@@ -1,7 +1,14 @@
-"""Streamlit UI: чат с агентом по документации Evidently."""
 import asyncio
+import os
 
 import streamlit as st
+
+# Ключ из секретов Streamlit Cloud кладём в окружение ДО импорта agent
+try:
+    if "OPENAI_API_KEY" in st.secrets:
+        os.environ["OPENAI_API_KEY"] = st.secrets["OPENAI_API_KEY"]
+except Exception:
+    pass
 
 from agent import ask, check_sources
 from tools import get_index
