@@ -1,4 +1,3 @@
-
 name: CI
 
 on:
@@ -9,10 +8,6 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: documentation-agent
-
     steps:
       - uses: actions/checkout@v4
 
@@ -21,14 +16,23 @@ jobs:
         with:
           enable-cache: true
 
-      - name: Установить зависимости
-        run: uv sync --no-install-project
+      - name: Создать окружение Python
+        run: |
+          uv venv --python 3.12 .venv
+
+      - name: Установить библиотеки
+        run: |
+          uv pip install --python .venv/bin/python \
+            openai pydantic-ai minsearch gitsource python-dotenv logfire \
+            pytest pytest-asyncio
 
       - name: Проверить синтаксис
-        run: uv run --no-sync python -m compileall -q tools.py agent.py main.py app.py evals tests
+        run: |
+          cd documentation-agent
+          ../.venv/bin/python -m compileall -q .
 
-      - name: Быстрые тесты (без сети и без денег)
-        run: >
-          uv run --no-sync pytest -q
-          tests/test_agent.py::test_check_sources_removes_fake_files
-          tests/test_agent.py::test_long_question_is_rejected
+      - name: Тесты без сети и без денег
+        run: |
+          cd documentation-agent
+          ../.venv/bin/python -m pytest tests -q \
+            -k "check_sources_removes_fake_files or long_question_is_rejected"
