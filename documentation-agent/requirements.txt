@@ -1,0 +1,7 @@
+openai
+pydantic-ai
+minsearch
+gitsource
+python-dotenv
+logfire
+streamlit
