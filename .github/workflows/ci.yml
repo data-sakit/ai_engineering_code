@@ -1,1 +1,34 @@
 
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: documentation-agent
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Установить uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Установить зависимости
+        run: uv sync --no-install-project
+
+      - name: Проверить синтаксис
+        run: uv run --no-sync python -m compileall -q tools.py agent.py main.py app.py evals tests
+
+      - name: Быстрые тесты (без сети и без денег)
+        run: >
+          uv run --no-sync pytest -q
+          tests/test_agent.py::test_check_sources_removes_fake_files
+          tests/test_agent.py::test_long_question_is_rejected
