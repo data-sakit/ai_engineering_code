@@ -1,0 +1,37 @@
+name: Evals
+
+on:
+  workflow_dispatch:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Установить uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Создать окружение Python
+        run: |
+          uv venv --python 3.12 .venv
+
+      - name: Установить библиотеки
+        run: |
+          uv pip install --python .venv/bin/python \
+            openai pydantic-ai minsearch gitsource python-dotenv logfire \
+            pytest pytest-asyncio
+
+      - name: Проверка на 20 вопросах
+        run: |
+          cd documentation-agent
+          ../.venv/bin/python evals/run.py
+
+      - name: Оценка качества ответов
+        run: |
+          cd documentation-agent
+          ../.venv/bin/python evals/run_quality.py
